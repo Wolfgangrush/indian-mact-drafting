@@ -2,7 +2,7 @@
 
 > The same `indian-mact-drafting` pipeline you know, now invokable from Gemini CLI. **Same 6-agent pipeline. Same canonical agent specs. Same filing-grade output. Different LLM brain.**
 
-**Version:** Gemini port 2026-05-24 · **License:** MIT · **Publisher:** Wolfgang Rush
+**Version:** Gemini port 2026-05-24 · **License:** MIT · **Publisher:** wolfgang_rush
 
 ---
 
