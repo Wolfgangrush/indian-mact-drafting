@@ -1,3 +1,16 @@
+<div align="center">
+  <img src="docs/banner.png" width="820" />
+  <p><strong>Indian MACT Pleading Plugin — MV Act 1988 · Sarla Verma & Pranay Sethi doctrine · 8-state configurable</strong></p>
+  <p>Visit the live site: <a href="https://wolfgangrush.github.io">wolfgangrush.github.io</a></p>
+</div>
+
+<div align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
+  <a href="https://claude.ai"><img src="https://img.shields.io/badge/claude-plugin-purple.svg" alt="Claude Plugin" /></a>
+  <a href="https://github.com/Wolfgangrush"><img src="https://img.shields.io/badge/wolfgang__rush-lawtech-black.svg" alt="wolfgang_rush" /></a>
+</div>
+
+
 # indian-mact-drafting
 
 > **Open-source Claude-compatible plugin for drafting Indian motor-accident-claim and motor-vehicle-litigation pleadings.**
