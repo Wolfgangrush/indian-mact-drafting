@@ -75,10 +75,10 @@ Note on Section 106 BNS: the contested sub-section relating to hit-and-run liabi
 
 For motor-accident prosecutions, the cognate MV Act offences often run alongside the BNS charges:
 
-- **Section 184** — driving dangerously (max 6 months / ₹1,000)
-- **Section 185** — driving under influence of drink / drugs (max 6 months / ₹2,000; enhanced for repeat)
-- **Section 186** — driving when mentally or physically unfit (max ₹200)
-- **Section 187** — offences relating to accidents (failure to report accident / failure to stop) (max 3 months / ₹500)
+- **Section 184** — driving dangerously (post-2019 Amendment: first offence 6 months to 1 year imprisonment and/or ₹1,000–₹5,000 fine; subsequent offence within 3 years up to 2 years and/or ₹10,000 fine)
+- **Section 185** — driving under influence of drink / drugs (post-2019 Amendment: first offence up to 6 months and/or ₹10,000 fine; subsequent offence within 3 years up to 2 years and/or ₹15,000 fine)
+- **Section 186** — driving when mentally or physically unfit (post-2019 Amendment: first offence fine up to ₹1,000; subsequent offence fine up to ₹2,000)
+- **Section 187** — offences relating to accidents (failure to report accident / secure medical attention / stop) (post-2019 Amendment: first offence up to 6 months and/or ₹5,000 fine; subsequent offence up to 1 year and/or ₹10,000 fine)
 - **Section 188** — abetment of certain offences
 - **Section 189** — racing and trials of speed
 - **Section 190** — using vehicle in unsafe condition / emitting smoke / excessive noise / etc.

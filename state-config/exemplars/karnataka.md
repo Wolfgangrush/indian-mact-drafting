@@ -23,7 +23,8 @@ state_stamp_act: "Karnataka Stamp Act 1957"
 state_revenue_recovery_act: "Karnataka Land Revenue Act 1964"
 
 tabular_particulars_schedule: |
-  Karnataka MACT Tabular Particulars block — to be verified against current Karnataka MV Rules schedule and bench practice at Bengaluru Urban / Bengaluru Rural / Mysuru / Mangaluru / Belagavi / Kalaburagi / Dharwad MACT. Common 22-item base aligned to Form 54 CMVR 1989. The advocate is requested to confirm State extensions before filing.
+  [PENDING VERIFICATION — verbatim State MV Rules schedule not yet populated in this exemplar.]
+  Karnataka MACT Tabular Particulars block — to be verified against current Karnataka MV Rules schedule and bench practice at Bengaluru Urban / Bengaluru Rural / Mysuru / Mangaluru / Belagavi / Kalaburagi / Dharwad MACT. Until populated, Format falls back to the Form 54 CMVR 1989 22-item base; the advocate must confirm State extensions before filing.
 
 vakalatnama_format: |
   Bar Council of Karnataka standard vakalatnama; State Stamp per Karnataka Stamp Act 1957

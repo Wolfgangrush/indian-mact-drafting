@@ -11,7 +11,7 @@ mact_case_number_prefix: "M.A.C. Case"          # West Bengal MACT convention
 mact_appeal_prefix_high_court: "F.M.A."          # Calcutta HC Section 173 appeals filed as First Miscellaneous Appeal
 
 state_court_fees_act: |
-  West Bengal Court-Fees Act 1971 (as amended) — MACT petitions subject to State-notified slab
+  West Bengal Court-Fees Act, 1970 (as amended) — MACT petitions subject to State-notified slab
 mact_court_fee_special_provision: |
   West Bengal grants nominal slab for MACT petitions; verify against current WB notification
 
@@ -23,7 +23,8 @@ state_stamp_act: "Indian Stamp Act 1899 as amended by West Bengal"
 state_revenue_recovery_act: "Bengal Public Demands Recovery Act 1913"
 
 tabular_particulars_schedule: |
-  West Bengal MACT Tabular Particulars block — to be verified against current WB MV Rules schedule and bench practice at Kolkata / Howrah / Asansol / Siliguri MACT. Common 22-item base.
+  [PENDING VERIFICATION — verbatim State MV Rules schedule not yet populated in this exemplar.]
+  West Bengal MACT Tabular Particulars block — to be verified against current WB MV Rules schedule and bench practice at Kolkata / Howrah / Asansol / Siliguri MACT. Until populated, Format falls back to the Form 54 CMVR 1989 22-item base.
 
 vakalatnama_format: |
   Bar Council of West Bengal standard vakalatnama
@@ -40,5 +41,5 @@ notes: |
 
   Calcutta High Court Section 173 appeals filed as First Miscellaneous Appeal (F.M.A.) at the Calcutta principal seat or the Jalpaiguri / Port Blair circuit benches corresponding to the territorial MACT.
 
-  Validation depth note: this exemplar is researched from the public WB MV Rules and WB Court-Fees Act 1971; not validated by author's direct practice. Community contribution from a West Bengal practitioner is welcomed via GitHub Issue.
+  Validation depth note: this exemplar is researched from the public WB MV Rules and WB Court-Fees Act, 1970; not validated by author's direct practice. Community contribution from a West Bengal practitioner is welcomed via GitHub Issue.
 ```

@@ -17,30 +17,36 @@ If empty, ask: "Which case folder? (provide path)"
 
 | Stage | Agent | Input | Output |
 |-------|-------|-------|--------|
-| 1 | Reader | case folder + laws/ subfolder | case-facts.md |
-| 2 | Format | case-facts.md + case-config.md + state-config.md | format-shell.md |
-| 3 | Drafter | case-facts.md + format-shell.md | draft-v1.docx |
-| 4 | Verifier | draft-v1.docx + case-facts.md | verification-report.md |
-| 5 | Refiner | draft-v1.docx + verification-report.md | draft-v2.docx |
-| 6 | Overseer | draft-v2.docx (opposing-counsel lens) | opposing-notes.md + final-draft.docx |
+| 1 | Reader | case folder (`inputs/` + `laws/` + configs) | `case-facts.md` + `case-facts.docx` |
+| 2 | Format | `case-facts.md` + `case-config.md` + `state-config.md` | `format-shell.md` + `format-shell.docx` |
+| 3 | Drafter | `case-facts.md` + `format-shell.md` | `draft-v1.md` + `draft-v1.docx` |
+| 4 | Verifier | `draft-v1.md` + `case-facts.md` | `verification-report.md` + `verification-report.docx` |
+| 5 | Refiner | `draft-v1.md` + `verification-report.md` + `case-facts.md` | `draft-v2.md` + `draft-v2.docx` |
+| 6 | Overseer | `draft-v2.md` (opposing-counsel lens) | `opposing-notes.md` + `opposing-notes.docx` + `final-draft.md` + `final-draft.docx` |
+
+## Canonical agent specifications (loaded at call time)
+
+!{for f in agents/reader/reader.md agents/format/format.md agents/drafter/drafter.md agents/verifier/verifier.md agents/refiner/refiner.md agents/overseer/overseer.md; do echo "=== $f ==="; cat "$(pwd)/$f" 2>/dev/null || cat "$f" 2>/dev/null || echo "ERROR: could not locate $f"; done}
 
 ## Execution
 
-Run each stage by invoking the matching slash command in sequence. STOP conditions:
+Execute stages 1 through 6 sequentially in this session using the canonical agent specifications loaded above (do NOT attempt to invoke `/reader` etc. as nested slash commands). Before running `pair_md_to_docx.sh` or resolving `skills/` paths, export `CLAUDE_PLUGIN_ROOT="$(pwd)"` if unset so paths resolve to the plugin root rather than `/skills/...`. Note: stages 4–6 (Verifier, Refiner, Overseer) are optional QC layers unless the advocate requested the full 6-stage run. STOP conditions:
 - Reader: missing required law PDF → STOP, ask user to supply
 - Format: case-config.md + state-config.md missing or incomplete → STOP
-- Verifier: hallucinated dates / fabricated citations / orphan annexures detected → STOP, re-run Drafter with corrections
+- Verifier: hallucinated dates / fabricated citations / orphan annexures / orphan `.md` detected → STOP, re-run Drafter with corrections
 - Overseer: attackable defect in prayer / contradictory facts / missing limb of argument → flag for user review
 
 ## Forum / jurisdiction context
 
-**Forum:** Motor Accident Claims Tribunal (territorial district) / High Court for Section 173 MV Act appeal / Magistrate Court for rash and negligent driving
-**Case types:** Section 166 MV Act claim · Section 163A no-fault liability · Section 173 appeal · Hit-and-run claim · Insurance Company impleadment · Section 304A IPC / Section 106 BNS criminal complaint · Solatium Fund claim
+**Forum:** Motor Accident Claims Tribunal (territorial district) / High Court for Section 173 MV Act appeal / Magistrate Court for rash and negligent driving / Commissioner under EC Act 1923 / Collector under Section 174 / Claims Enquiry Officer (2022 Hit-and-Run Scheme)
+**Case types:** Section 166 fault-based claim · Section 164 structured lump-sum claim · Section 161 hit-and-run Solatium Scheme (2022) claim · Section 147 / 150 (formerly 149) third-party insurance claim · Interim compensation application · Section 173 High Court appeal · MACT award execution (Order 21 CPC / Section 174) · Employees' Compensation Act 1923 claim · Motor-vehicle criminal defence (BNS / BNSS 2023) · Section 174 Collector-route recovery
 
 ## Privacy posture
 
-- Gemini PAID tier for non-client work
-- Local Ollama for real client matters under BCI Rule 17
+- Case documents you load are sent to the AI model you use (Gemini or Claude), and the model sees real names, numbers, and figures. The `[Placeholder]` labels in `case-facts.md` are a **drafting aid**, NOT a privacy control.
+- Remove or mask client identifiers before loading documents if confidentiality requires it (the separate `pseudonymisation-gateway` repository can be used by hand for that, as an optional manual step).
+- Gemini PAID tier for non-client or consented matters (with DPA where required)
+- Local Ollama for local execution under BCI Rule 17
 - **Never Gemini free tier for client data** (prompts go to training)
 
 ## Output discipline (every stage)

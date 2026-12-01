@@ -1,20 +1,19 @@
 ---
 name: _drafting_common
-description: Shared reference for all 10 MACT / motor-vehicle-litigation drafting skills. Holds the anti-pollution rules, the MACT-specific privacy firewall protocol (claimant names + deceased / injured names + driver / owner / insurer names + vehicle registration numbers + policy numbers + FIR numbers + hospital names + medical-bill figures + income figures substituted with placeholders before downstream AI processing; real-value re-substitution local-only in the Refiner step), the AI-style-marker blacklist, citation discipline, statutory currency rules (Motor Vehicles Act 1988 as amended 2019 / Central MV Rules 1989 / State MV Rules / Employees' Compensation Act 1923 / BNS / BNSS / BSA 2023 / IPC → BNS section map for rash and negligent driving / CrPC → BNSS / IEA → BSA / old §163A → current §164 / pre-2019 §161 → post-2019 §161 Solatium Fund), the Sarla Verma multiplier table, the Pranay Sethi future-prospects + conventional-heads framework, the Section 168 award-head map, the Section 147 / 149 insurer-liability framework, the Section 167 MV Act election-clause discipline, the limitation framework (Section 166(3) repealed by 1994 Amendment; Section 173 = 90 days; EC Act = 2 years), and the territorial-jurisdiction rule under Section 166(2). NOT invoked directly — referenced from every case-type skill in this plugin.
+description: Shared reference for all 10 MACT / motor-vehicle-litigation drafting skills. Holds the anti-pollution rules, the placeholder-labelling drafting convention (a drafting aid, NOT a privacy control — the AI model sees real names, numbers, and figures), the AI-style-marker blacklist, citation discipline, statutory currency rules (Motor Vehicles Act 1988 as amended 2019 / Central MV Rules 1989 / State MV Rules / Employees' Compensation Act 1923 / BNS / BNSS / BSA 2023 / IPC → BNS section map for rash and negligent driving / CrPC → BNSS / IEA → BSA / old §163A → current §164 / pre-2019 §161 → 2022 Hit-and-Run Scheme), the Sarla Verma multiplier table, the Pranay Sethi future-prospects + conventional-heads framework, the Section 168 award-head map, the Section 147 / 150 (formerly 149) insurer-liability framework, the Section 167 MV Act election-clause discipline, the limitation framework (pre-14 Nov 1994; 14 Nov 1994–31 Mar 2022 no bar; on/after 1 Apr 2022 6-month Section 166(3) limit; Section 173 = 90 days; EC Act = 2 years), and the territorial-jurisdiction rule under Section 166(2). NOT invoked directly — referenced from every case-type skill in this plugin.
 allowed-tools: Read
 ---
 
 # `_drafting_common` — shared MACT drafting infrastructure
 
-## Privacy firewall
+## Privacy and placeholder-labelling notice
 
-Motor-accident pleadings contain some of the most sensitive material an advocate handles — deceased identities, post-mortem reports, medico-legal certificates, bereaved-dependant identities, minor children's identities, income-and-tax records, FIR particulars, insurance-policy particulars. The plugin's privacy discipline:
+Motor-accident pleadings contain some of the most sensitive material an advocate handles — deceased identities, post-mortem reports, medico-legal certificates, bereaved-dependant identities, minor children's identities, income-and-tax records, FIR particulars, insurance-policy particulars. Understand clearly how data flows:
 
-1. **Reader** substitutes every claimant name (legal representative / injured / minor through guardian), every deceased name, every driver name, every owner name, every insurer name, every vehicle registration number, every policy number, every FIR number, every hospital name, every medical-bill figure, and every income figure with structural placeholders before downstream processing.
-2. The placeholder → real-value mapping is stored in the header of `case-facts.md` on the user's local machine **only**.
-3. **Format / Drafter / Verifier / Overseer** operate **only** on placeholder-substituted content. The underlying AI runtime never holds raw FIR numbers, policy numbers, or victim identities.
-4. **Refiner** re-substitutes real values into the final `.docx`, strictly on the user's machine.
-5. `.gitignore` excludes `case-facts.md`, `case-config.md`, and `state-config.md` so they cannot be committed accidentally.
+1. **The case documents you load are sent to the AI model you use (Claude or Gemini)**, and the model sees real names, numbers, and figures.
+2. **Reader** labels parties, vehicles, policy numbers, FIR numbers, hospitals, medical bills, and income figures with structural `[Placeholder]` tokens in `case-facts.md` (with the mapping stored in its header) as a **drafting aid** — NOT a privacy control. **Format / Drafter / Verifier / Overseer / Refiner** all run inside the AI model session and read `case-facts.md` and `case-config.md` directly.
+3. If confidentiality requires it, **remove or mask client identifiers before loading documents** into the case folder; the separate `pseudonymisation-gateway` repository can be used by hand for that, as an optional manual step.
+4. Keep case folders outside git repositories or create a local `.gitignore` inside each case folder (the plugin's `.gitignore` excludes `case-facts.*`, `format-shell.*`, `draft-v*.*`, `final-draft.*`, `verification-report.*`, `opposing-notes.*`, `case-config.md`, and `state-config.md` within the plugin repo only).
 
 ## AI-style-marker blacklist
 
@@ -34,7 +33,7 @@ The Drafter does **not** generate case names + citations from training memory. E
 Headline cases the Verifier scans for fabrication:
 
 - *Sarla Verma v. Delhi Transport Corporation* (2009) 6 SCC 121 — multiplier table tied to deceased's age band
-- *National Insurance Co. Ltd. v. Pranay Sethi* (2017) 16 SCC 680 — constitution-bench reform on future prospects (40% / 25% / 10%) + conventional heads (funeral ₹15,000; loss of estate ₹15,000; loss of consortium ₹40,000) with 10% triennial revision
+- *National Insurance Co. Ltd. v. Pranay Sethi* (2017) 16 SCC 680 — constitution-bench reform on future prospects (**50% / 30% / 15%** for permanent salaried; **40% / 25% / 10%** for self-employed / fixed salary) + conventional heads (funeral ₹15,000; loss of estate ₹15,000; loss of consortium ₹40,000) with 10% triennial revision
 - *Reshma Kumari v. Madan Mohan* (2013) 9 SCC 65 — reaffirmation of Sarla Verma multiplier framework
 - *Magma General Insurance v. Nanu Ram* (2018) 18 SCC 130 — extension of consortium head to filial and parental consortium
 - *National Insurance Co. Ltd. v. Birender* (2020) — refinement on quantification of consortium for dependants
@@ -60,27 +59,42 @@ Every pleading filed today should cite the operative statute. Common substitutio
 - **CrPC 1973 → BNSS 2023** in any procedural reference (Section 200 → 223; Section 482 → 528; Sections 467 — 473 limitation → BNSS corresponding sections).
 - **IEA 1872 → BSA 2023** (Section 65B → 63 for electronic-record admissibility — e.g. dash-cam footage / CCTV; Section 126 → 132 for advocate-client privilege).
 - **Old Section 163A MV Act → current Section 164 MV Act** per the Motor Vehicles (Amendment) Act 2019.
-- **Pre-2019 Section 161 hit-and-run quantum (₹25,000 death / ₹12,500 grievous hurt) → post-2019 Section 161 Solatium Fund quantum** per current notification (typically ₹2,00,000 / ₹50,000 — verify before drafting).
+- **Pre-2019 Section 161 hit-and-run quantum (₹25,000 death / ₹12,500 grievous hurt) → Compensation to Victims of Hit and Run Motor Accidents Scheme, 2022** (effective 1 April 2022; ₹2,00,000 death / ₹50,000 grievous hurt; processed by Claims Enquiry Officer and Claims Settlement Commissioner / District Collector and paid via General Insurance Council — verify before drafting).
 - **Workmen's Compensation Act 1923 → Employees' Compensation Act 1923** (renamed by the Workmen's Compensation (Amendment) Act 2009).
 
 Dual-citation is acceptable in any transitional pleading.
 
 ## Sarla Verma multiplier table (Verifier reference — not for reproduction in pleadings)
 
-The Verifier checks the multiplier applied in the Quantum Grounds against the *Sarla Verma v. DTC* (2009) 6 SCC 121 age-band table (as reaffirmed in *Reshma Kumari* (2013) and *Pranay Sethi* (2017)). The multiplier descends as the deceased's age increases. The Drafter cites *Sarla Verma* as authority, not the table verbatim.
+The Verifier checks the multiplier applied in the Quantum Grounds against the *Sarla Verma v. DTC* (2009) 6 SCC 121 age-band table (as reaffirmed in *Reshma Kumari* (2013) 9 SCC 65 and *Pranay Sethi* (2017) 16 SCC 680). The Drafter cites *Sarla Verma* as authority, not the table verbatim:
+
+| Age of deceased | Multiplier |
+|---|---|
+| Up to 15 years (per *Reshma Kumari*) | 15 |
+| 15 to 20 years | 18 |
+| 21 to 25 years | 18 |
+| 26 to 30 years | 17 |
+| 31 to 35 years | 16 |
+| 36 to 40 years | 15 |
+| 41 to 45 years | 14 |
+| 46 to 50 years | 13 |
+| 51 to 55 years | 11 |
+| 56 to 60 years | 9 |
+| 61 to 65 years | 7 |
+| Above 65 years | 5 |
 
 ## Pranay Sethi future-prospects framework
 
-Per the constitution-bench in *National Insurance Co. Ltd. v. Pranay Sethi* (2017) 16 SCC 680:
+Per the constitution-bench in *National Insurance Co. Ltd. v. Pranay Sethi* (2017) 16 SCC 680 (paras 59.3–59.4):
 
-| Age band of deceased | Permanent salaried | Self-employed / fixed wages |
+| Age band of deceased | Permanent salaried | Self-employed / fixed salary |
 |---|---|---|
-| Below 40 | 50% (subsequently moderated to 40% per later High Court line — verify per latest authority) | 40% |
-| 40 to below 50 | 30% (or 25% per the moderated line) | 25% |
-| 50 to below 60 | 15% (or 10% per the moderated line) | 10% |
+| Below 40 | 50% | 40% |
+| 40 to below 50 | 30% | 25% |
+| 50 to below 60 | 15% | 10% |
 | 60 and above | nil | nil |
 
-*Pranay Sethi* itself uses 50/30/15 for permanent salaried. The 40/25/10 figures circulate in subsequent practice in some benches. The Verifier checks the figure against the current authority cited and flags inconsistency.
+The Verifier checks the figure against these Constitution Bench percentages and flags any inconsistency.
 
 ## Pranay Sethi conventional-heads framework
 
@@ -100,7 +114,7 @@ For a death claim under Section 166 MV Act, the admissible heads are:
 - Loss of consortium (spousal + filial + parental)
 - Loss of estate
 - Funeral expenses
-- Loss of love and affection (where the High Court recognises it as separate from consortium)
+- Loss of love and affection — **do NOT claim as a separate head**; per *Satinder Kaur* (2021) 11 SCC 780 (and *Somwati* (2020) 9 SCC 644), loss of love and affection is subsumed under loss of consortium and claiming both causes double-counting
 - Medical expenses (with exhibit anchors)
 - Transportation expenses
 
@@ -115,14 +129,14 @@ For an injury claim under Section 166 MV Act, the admissible heads are:
 - Loss of enjoyment of life
 - Disfigurement / disability allowance
 
-## Section 147 / 149 insurer-liability framework
+## Section 147 / Section 150 (formerly Section 149) insurer-liability framework
 
-Section 147 prescribes the requirements of insurance policies (compulsory third-party cover). Section 149 prescribes the rights of third parties against insurers and the statutory defences available to insurers:
+Section 147 prescribes the requirements of insurance policies (compulsory third-party cover). Under the substituted Chapter XI (Motor Vehicles (Amendment) Act, 2019, effective 1 April 2022), the insurer's duty to satisfy judgments and statutory defences moved from **Section 149** to **Section 150**:
 
-- Section 149(2)(a)(i) — vehicle used in breach of permit / fitness conditions
-- Section 149(2)(a)(ii) — driver did not hold an effective driving licence
-- Section 149(2)(a)(iii) — vehicle used for a purpose not permitted by the policy
-- Section 149(2)(b) — material misrepresentation in the policy
+- Section 150(2)(a)(i) [formerly Section 149(2)(a)(i)] — vehicle used in breach of permit / hire-or-reward / speed-racing / purpose conditions
+- Section 150(2)(a)(ii) [formerly Section 149(2)(a)(ii)] — driver did not hold an effective driving licence
+- Section 150(2)(b) [formerly Section 149(2)(b)] — policy void due to non-disclosure of material fact / false representation
+- Note: the explicit recovery proviso in former Section 149(4) was structurally altered/omitted in Section 150; verify applicable Supreme Court / High Court rulings on pay-and-recover for post-1 April 2022 accidents.
 
 Pay-and-recover doctrine per *National Insurance v. Swaran Singh* (2004) 3 SCC 297 — the insurer remains primarily liable to the third-party claimant even on breach, with a right of recovery against the owner.
 
@@ -134,9 +148,11 @@ Where the workman / employee killed or injured in a motor-accident is entitled t
 
 | Case-type | Limitation rule |
 |---|---|
-| Section 166 / 164 / 161 / 147 MACT petitions for post-1994 accidents | NO limitation bar — Section 166(3) three-year limitation REPEALED by the Motor Vehicles (Amendment) Act 1994 with effect from 14 November 1994 |
-| Section 166 petitions for pre-14-November-1994 accidents | Three-year limitation per the then-operative Section 166(3); condonation of delay application required if outside the three-year window |
-| Section 173 HC appeal | 90 days from date of award per Section 173(1) proviso; extendable on sufficient cause shown |
+| Section 166 / 164 / 147 MACT petitions (pre-14 November 1994 accidents) | Subject to the pre-1994 Section 166(3) limitation regime (repealed w.e.f. 14 November 1994) |
+| Section 166 / 164 / 147 MACT petitions (14 November 1994 to 31 March 2022 accidents) | NO limitation bar — Section 166(3) was repealed by the Motor Vehicles (Amendment) Act 1994 w.e.f. 14 November 1994 |
+| Section 166 / 164 / 147 MACT petitions (accidents on or after 1 April 2022) | **6 months** from occurrence of the accident under re-inserted Section 166(3) (Section 53, Motor Vehicles (Amendment) Act, 2019, effective 1 April 2022) — verify condonation / Supreme Court interim orders before filing |
+| Section 161 hit-and-run claims | Verify time-window and Form I / Form IV procedures under the Compensation to Victims of Hit and Run Motor Accidents Scheme, 2022 |
+| Section 173 HC appeal | 90 days from date of award per first proviso to Section 173(1); extendable on sufficient cause shown |
 | Section 174 Collector recovery | within the period prescribed in the award + Section 174 statutory window |
 | EC Act 1923 claim | within two years of the accident OR within two years of the disease's first manifestation (Section 10 EC Act) |
 | BNSS Magistrate prosecution | per the BNSS sections corresponding to CrPC Sections 467 — 473 |
@@ -161,7 +177,7 @@ The Drafter pleads the territorial-jurisdiction anchor in the opening paragraphs
 - **Body (Normal)** — TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
 - **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court / Forum / Tribunal header line and the case-number line
 - **Heading 2** — TNR 14pt **bold + UNDERLINED + centered + letter-spacing** — for spaced section headers (`F A C T S`, `G R O U N D S`, `P R A Y E R`, `I N D E X`, `S Y N O P S I S`, `L I S T   O F   A N N E X U R E S`, `V E R I F I C A T I O N`)
-- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`SUBSTANTIAL QUESTIONS OF LAW`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`WRIT PETITION UNDER ARTICLE 226 …`)
+- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`TABULAR PARTICULARS`, `NEGLIGENCE GROUNDS`, `QUANTUM COMPUTATION`) and statutory opening (`CLAIM PETITION UNDER SECTION 166 OF THE MOTOR VEHICLES ACT 1988 …`)
 - **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`MOST RESPECTFULLY SHEWETH:`)
 - **Tables** — `tblLayout = fixed`; first row bold centered; cell margins locked
 

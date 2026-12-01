@@ -27,17 +27,17 @@ Never invent a citation, statute section, party name, date, court name, procedur
 Verify which code applies to the cause of action. Do NOT auto-translate sections.
 
 ### Rule 3 — Config Substitution
-Every pipeline run reads the user's `case-config.md + state-config.md` from the case folder. Substitute every `{{config.X}}` placeholder in the format-shell with the real value before passing to the Drafter.
+Every pipeline run reads the user's `case-config.md` + `state-config.md` from the case folder and substitutes the matter and state configuration fields (`forum`, `case_type`, `case_number_year`, `claimants`, `respondents`, `mact_case_number_prefix`, `tabular_particulars_schedule`, etc.) into `format-shell.md` before passing to the Drafter.
 
 ### Rule 4 — Privacy + BCI Rule 17
-The advocate's client data (real names, Aadhaar, PAN, GSTIN, case facts) is privileged. Sending raw client data to a cloud LLM without consent + DPA = breach of BCI Rule 17 + Advocates Act §35.
+The case documents you load are sent to the AI model you use (Gemini or Claude), and the model sees real names, numbers, and figures. The `[Placeholder]` labels in `case-facts.md` are a **drafting aid**, NOT a privacy control. If confidentiality requires it, remove or mask client identifiers before loading documents (the separate `pseudonymisation-gateway` repository can be used by hand for that, as an optional manual step). Sending raw client data to a cloud LLM without consent + DPA = breach of BCI Rule 17 + Advocates Act §35.
 
-- **Gemini PAID tier** — Google states paid prompts NOT used for training. Acceptable.
+- **Gemini PAID tier** — Google states paid prompts NOT used for training. Acceptable for non-client or consented matters.
 - **Gemini FREE tier** — prompts MAY be used for training. **NEVER for client matters.**
 - When the case folder contains real names + IDs, flag once at start.
 
-### Rule 5 — No Real Names in Reasoning Output
-In your audit log + intermediate files, use [PARTY_1] / [ADDRESS_1] / [ID_1] placeholders. The final .docx may carry real names because the advocate signs it.
+### Rule 5 — Placeholder Labelling in Intermediate Files
+In your audit log and `case-facts.md` / `draft-v1.md`, use the standard placeholder convention (`[Claimant-1]`, `[Deceased]`, `[Driver]`, `[Owner]`, `[Insurer]`, `[FIR-No.-Placeholder]`, etc.) as a drafting aid. Note that `case-facts.md` holds the mapping header and downstream stages see real values; `draft-v2` and `final-draft` carry real names because the advocate signs the final filing.
 
 ### Rule 6 — AI-Assistive Only
 Every output ends, implicitly or explicitly, with:
@@ -61,16 +61,16 @@ Every output ends, implicitly or explicitly, with:
 
 | Stage | Slash command | Job |
 |-------|---------------|-----|
-| 1 | `/reader <folder>` | Extract content per-document, map annexures, flag missing laws → `case-facts.md` |
-| 2 | `/format <folder>` | Load case-type skill template + substitute config → `format-shell.md` |
-| 3 | `/drafter <folder>` | Fill format-shell with case facts → `draft-v1.docx` |
-| 4 | `/verifier <folder>` | Anti-hallucination check vs case-facts → `verification-report.md` |
-| 5 | `/refiner <folder>` | Apply verifier flags + polish to Indian register → `draft-v2.docx` |
-| 6 | `/overseer <folder>` | Opposing-counsel lens + harden → `opposing-notes.md` + `final-draft.docx` |
+| 1 | `/reader <folder>` | Extract content per-document, map annexures, flag missing laws → `case-facts.md` + `case-facts.docx` |
+| 2 | `/format <folder>` | Load case-type skill template + substitute config → `format-shell.md` + `format-shell.docx` |
+| 3 | `/drafter <folder>` | Fill format-shell with case facts → `draft-v1.md` + `draft-v1.docx` |
+| 4 | `/verifier <folder>` | Anti-hallucination check vs `case-facts.md` on `draft-v1.md` → `verification-report.md` + `verification-report.docx` |
+| 5 | `/refiner <folder>` | Apply verifier flags to `draft-v1.md` + polish + substitute real values → `draft-v2.md` + `draft-v2.docx` |
+| 6 | `/overseer <folder>` | Opposing-counsel lens on `draft-v2.md` + harden → `opposing-notes.md` + `opposing-notes.docx` + `final-draft.md` + `final-draft.docx` |
 
 **Or run all 6 sequentially:** `/pipeline <folder>`
 
-Each command reads its canonical specification from `agents/<name>/<name>.md` via shell injection at call time.
+Each command reads its canonical specification from `agents/<name>/<name>.md` via shell injection at call time. If `CLAUDE_PLUGIN_ROOT` is unset, set `export CLAUDE_PLUGIN_ROOT="$(pwd)"` from the plugin root before invoking `pair_md_to_docx.sh`.
 
 ---
 
@@ -80,23 +80,23 @@ Each command reads its canonical specification from `agents/<name>/<name>.md` vi
 <case-folder>/
 ├── case-config.md + state-config.md    ← required, advocate-supplied
 ├── laws/                     ← required statutes as PDF
-├── <document>.pdf            ← case documents
-├── case-facts.md             ← created by /reader
-├── format-shell.md           ← created by /format
-├── draft-v1.docx             ← created by /drafter
-├── verification-report.md    ← created by /verifier
-├── draft-v2.docx             ← created by /refiner
-├── opposing-notes.md         ← created by /overseer
-└── final-draft.docx          ← created by /overseer
+├── inputs/                   ← case documents (<document>.pdf)
+├── case-facts.{md,docx}      ← created by /reader
+├── format-shell.{md,docx}    ← created by /format
+├── draft-v1.{md,docx}        ← created by /drafter
+├── verification-report.{md,docx} ← created by /verifier
+├── draft-v2.{md,docx}        ← created by /refiner
+├── opposing-notes.{md,docx}  ← created by /overseer
+└── final-draft.{md,docx}     ← created by /overseer
 ```
 
 ---
 
 ## 🎯 CASE TYPES SUPPORTED
 
-Section 166 MV Act claim · Section 163A no-fault liability · Section 173 appeal · Hit-and-run claim · Insurance Company impleadment · Section 304A IPC / Section 106 BNS criminal complaint · Solatium Fund claim
+Section 166 fault-based claim · Section 164 structured lump-sum claim · Section 161 hit-and-run Solatium Scheme (2022) claim · Section 147 / 150 (formerly 149) third-party insurance claim · Interim compensation application · Section 173 High Court appeal · MACT award execution (Order 21 CPC / Section 174) · Employees' Compensation Act 1923 claim · Motor-vehicle criminal defence (BNS / BNSS 2023) · Section 174 Collector-route recovery
 
-Each case type has its own template in `skills/ (MACT case-type templates)`.
+Each case type has its own template in `skills/`.
 
 ---
 

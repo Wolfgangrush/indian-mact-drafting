@@ -62,7 +62,7 @@ line_spacing: 1.5
 notes: |
   Maharashtra Civil Manual permits English-language pleadings as the default at MACT level. Marathi pleadings accepted under Section 137 CPC State amendment in MACTs where Marathi is the principal language of business (typically interior districts — Wardha, Yavatmal, Chandrapur, Gadchiroli). Mumbai MACT and Pune MACT typically operate in English only.
 
-  Bombay HC (your bench) Section 173 First Appeals: filed in the High Court Registry at [bench city]; appeal court fee per Bombay Court-Fees Act Schedule I; Section 173(2) deposit by insurer / owner = ₹25,000 or 50% of award, whichever is less; deposit-challan annexed to appeal memo.
+  Bombay HC (your bench) Section 173 First Appeals: filed in the High Court Registry at [bench city]; appeal court fee per Bombay Court-Fees Act Schedule I; second proviso to Section 173(1) pre-deposit by insurer / owner = ₹25,000 or 50% of award, whichever is less (and Section 173(2) bars appeals where the amount in dispute is less than ₹1,00,000 post-2019 Amendment); deposit-challan annexed to appeal memo.
 
   Pre-litigation Lok Adalat conciliation under MV Act and Legal Services Authorities Act 1987 is increasingly used by Maharashtra insurers (national and state PSU insurers) for fast-track settlement; the advocate may consider conciliation pre-MACT-filing for liquidated and uncontested cases.
 ```

@@ -47,6 +47,22 @@ if [ ! -f "$INPUT_MD" ]; then
     exit 2
 fi
 
+# Preflight dependency checks
+if ! command -v pandoc >/dev/null 2>&1; then
+    echo "ERROR: pandoc is not installed or not in PATH. Install pandoc before running $0." >&2
+    exit 3
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "ERROR: python3 is not installed or not in PATH." >&2
+    exit 3
+fi
+
+if ! python3 -c "import docx" >/dev/null 2>&1; then
+    echo "ERROR: python-docx is not installed. Install via: pip install -r requirements.txt" >&2
+    exit 3
+fi
+
 # Step 1 — pandoc → .docx with locked Word styles
 pandoc "$INPUT_MD" -o "$OUTPUT_DOCX" \
     --reference-doc="$REF_DOCX" \

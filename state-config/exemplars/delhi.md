@@ -7,7 +7,7 @@ state: "Delhi (NCT)"
 local_language_of_pleadings: "English"
 bar_council: "Bar Council of Delhi"
 
-mact_case_number_prefix: "MAC App."             # Delhi MACT uses MAC App. (MACT Application) prefix
+mact_case_number_prefix: "MACT"                 # Delhi MACT trial petitions use MACT / MACP (or DAR for police Detailed Accident Reports) — distinct from MAC.APP. for HC appeals
 mact_appeal_prefix_high_court: "MAC.APP."        # Delhi HC Section 173 appeals filed as MAC.APP.
 
 state_court_fees_act: |
@@ -23,7 +23,8 @@ state_stamp_act: "Indian Stamp Act 1899 as amended by Delhi"
 state_revenue_recovery_act: "Delhi Land Reforms Act 1954 + Revenue Recovery framework"
 
 tabular_particulars_schedule: |
-  Delhi MACT Tabular Particulars block — to be verified against current Delhi MV Rules 1993 schedule and bench practice at the 7 Delhi MACT benches (Tis Hazari · Karkardooma · Rohini · Saket · Patiala House · Dwarka · Rouse Avenue). Delhi MACT format is typically the most uniform across benches given the High Court-driven Practice Directions framework. Common 22-item base.
+  [PENDING VERIFICATION — verbatim State MV Rules schedule not yet populated in this exemplar.]
+  Delhi MACT Tabular Particulars block — to be verified against current Delhi MV Rules 1993 schedule and bench practice at the Delhi MACT benches (Tis Hazari · Karkardooma · Rohini · Saket · Patiala House · Dwarka · Rouse Avenue). Delhi MACT format is typically the most uniform across benches given the High Court-driven Practice Directions framework. Until populated, Format falls back to the Form 54 CMVR 1989 22-item base.
 
 vakalatnama_format: |
   Bar Council of Delhi standard vakalatnama; appropriate stamp

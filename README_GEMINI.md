@@ -12,7 +12,7 @@
 indian-mact-drafting/
 ├── .claude-plugin/                  ← Claude plugin manifest (unchanged)
 ├── agents/                          ← Canonical 6-agent specs (unchanged · single source of truth)
-├── skills/ (MACT case-type templates)                   ← case-type templates (unchanged)
+├── skills/                          ← 10 case-type skills + shared base (unchanged)
 ├── .gemini/                         ← NEW
 │   └── commands/
 │       ├── reader.toml · format.toml · drafter.toml
@@ -28,13 +28,20 @@ Each Gemini command reads its canonical spec from `agents/<name>/<name>.md` via 
 
 ## Install — 4 steps
 
-### Step 1 — Install Gemini CLI
+### Step 1 — Install Gemini CLI and `.docx` rendering dependencies
 
-Requires Node.js 20+ ([download](https://nodejs.org/)).
+Requires Node.js 20+ ([download](https://nodejs.org/)), **pandoc**, and **Python 3 with `python-docx`**:
 
 ```bash
 npm install -g @google/gemini-cli
 gemini --version
+
+# macOS (Homebrew)
+brew install pandoc
+# Ubuntu / Debian: sudo apt-get install pandoc
+
+# Python dependency (from the plugin root)
+pip install -r requirements.txt
 ```
 
 ### Step 2 — Set your API key
@@ -54,7 +61,7 @@ source ~/.zshrc
 <case-folder>/
 ├── case-config.md + state-config.md           ← advocate-supplied (required)
 ├── laws/                            ← put required statute PDFs here
-└── <documents>.pdf                  ← case documents
+└── inputs/                          ← case documents (<documents>.pdf)
 ```
 
 ### Step 4 — Launch Gemini CLI from the plugin folder
@@ -72,20 +79,22 @@ Gemini auto-loads `GEMINI.md` + all 7 slash commands.
 
 | Command | Stage | Output |
 |---|---|---|
-| `/reader <folder>` | 1 | `case-facts.md` |
-| `/format <folder>` | 2 | `format-shell.md` |
-| `/drafter <folder>` | 3 | `draft-v1.docx` |
-| `/verifier <folder>` | 4 | `verification-report.md` |
-| `/refiner <folder>` | 5 | `draft-v2.docx` |
-| `/overseer <folder>` | 6 | `opposing-notes.md` + `final-draft.docx` |
+| `/reader <folder>` | 1 | `case-facts.md` + `case-facts.docx` |
+| `/format <folder>` | 2 | `format-shell.md` + `format-shell.docx` |
+| `/drafter <folder>` | 3 | `draft-v1.md` + `draft-v1.docx` |
+| `/verifier <folder>` | 4 | `verification-report.md` + `verification-report.docx` |
+| `/refiner <folder>` | 5 | `draft-v2.md` + `draft-v2.docx` |
+| `/overseer <folder>` | 6 | `opposing-notes.md` + `opposing-notes.docx` + `final-draft.md` + `final-draft.docx` |
 | `/pipeline <folder>` | all | runs 6 sequentially |
 
 ---
 
 ## Privacy
 
-- ✅ **Gemini paid tier** → templates, study, public-record / consented matters
-- ✅ **Local Ollama** (via parent `ailawfirm-india` CLI) → real client matters under BCI Rule 17
+- **Important:** Case documents you load are sent to the AI model you use (Gemini or Claude), and the model sees real names, numbers, and figures. The `[Placeholder]` labels in `case-facts.md` are a **drafting aid**, NOT a privacy control.
+- If confidentiality requires it, remove or mask client identifiers before loading documents into the case folder (the separate [pseudonymisation-gateway](https://github.com/Wolfgangrush/pseudonymisation-gateway) repository can be used by hand for that, as an optional manual step).
+- ✅ **Gemini paid tier** → templates, study, public-record / consented matters (with client consent + DPA where required)
+- ✅ **Local Ollama** (via parent `ailawfirm-india` CLI) → local execution option under BCI Rule 17
 - ❌ **Gemini free tier** → never for client work
 - ❌ **Any cloud LLM** for client data without consent + DPA → breach of BCI Rule 17 + Advocates Act §35
 
@@ -93,9 +102,9 @@ Gemini auto-loads `GEMINI.md` + all 7 slash commands.
 
 ## Forum support
 
-**Forum:** Motor Accident Claims Tribunal (territorial district) / High Court for Section 173 MV Act appeal / Magistrate Court for rash and negligent driving
+**Forum:** Motor Accident Claims Tribunal (territorial district) / High Court for Section 173 MV Act appeal / Magistrate Court for rash and negligent driving / Commissioner under the Employees' Compensation Act 1923 / Collector under Section 174 MV Act (and Claims Enquiry Officer / Claims Settlement Commissioner under the 2022 Hit-and-Run Scheme)
 
-**Case types covered:** Section 166 MV Act claim · Section 163A no-fault liability · Section 173 appeal · Hit-and-run claim · Insurance Company impleadment · Section 304A IPC / Section 106 BNS criminal complaint · Solatium Fund claim
+**Case types covered:** Section 166 fault-based claim · Section 164 structured lump-sum claim · Section 161 hit-and-run Solatium Scheme (2022) claim · Section 147 / 150 (formerly 149) third-party insurance claim · Interim compensation application · Section 173 High Court appeal · MACT award execution (Order 21 CPC / Section 174) · Employees' Compensation Act 1923 claim · Motor-vehicle criminal defence (BNS / BNSS 2023) · Section 174 Collector-route recovery
 
 ---
 

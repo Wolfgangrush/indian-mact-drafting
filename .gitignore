@@ -21,13 +21,20 @@ docs/build-log*.md
 _private*/
 _internal*/
 
-# Drafts in progress (these belong in user's case folder, not the plugin)
+# Drafts in progress (these belong in user's case folder, not the plugin;
+# keep case folders outside git repositories or add a local .gitignore there)
 draft-v*.docx
 draft-v*.md
+final-draft.docx
+final-draft.md
 case-facts.md
-verification-report.md
-opposing-notes.md
+case-facts.docx
 format-shell.md
+format-shell.docx
+verification-report.md
+verification-report.docx
+opposing-notes.md
+opposing-notes.docx
 case-config.md
 state-config.md
 

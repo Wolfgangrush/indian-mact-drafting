@@ -23,7 +23,8 @@ state_stamp_act: "Gujarat Stamp Act 1958"
 state_revenue_recovery_act: "Gujarat Land Revenue Code 1879 (inherited from Bombay; subsequently amended by Gujarat)"
 
 tabular_particulars_schedule: |
-  Gujarat MACT Tabular Particulars block — to be verified against current Gujarat MV Rules schedule and bench practice at Ahmedabad / Surat / Vadodara / Rajkot MACT. Common 22-item base aligned to Maharashtra-line practice (shared origin in pre-1960 Bombay State).
+  [PENDING VERIFICATION — verbatim State MV Rules schedule not yet populated in this exemplar.]
+  Gujarat MACT Tabular Particulars block — to be verified against current Gujarat MV Rules schedule and bench practice at Ahmedabad / Surat / Vadodara / Rajkot MACT. Until populated, Format falls back to the Form 54 CMVR 1989 22-item base aligned to Maharashtra-line practice (shared origin in pre-1960 Bombay State).
 
 vakalatnama_format: |
   Bar Council of Gujarat standard vakalatnama

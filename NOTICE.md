@@ -22,7 +22,7 @@ This plugin contains the following categories of content, and **only** the follo
 
 (e) **Generic placeholders** — every variable in every template is a placeholder (`[Claimant-1]`, `[Claimant-2]`, `[Deceased]`, `[Injured-Claimant]`, `[Driver]`, `[Owner]`, `[Insurer]`, `[Vehicle-Registration-No.]`, `[Policy-No.]`, `[FIR-No.]`, `[Date-of-Accident]`, `[Place-of-Accident]`, `[Hospital]`, `[Medical-Bill-Total]`, `[Monthly-Income]`, `[Age-at-Death]`, `[Number-of-Dependants]`). No placeholder is filled with any specific claimant, deceased, driver, owner, insurer, vehicle, policy, FIR number, hospital, medical figure, or any other identifying information.
 
-(f) **Anti-hallucination and privacy-firewall workflow** — six agents (Reader, Format, Drafter, Verifier, Refiner, Overseer) that operate on a case folder supplied by the user. The plugin itself contains no case folder. The Reader substitutes every party name, every vehicle registration number, every policy number, every FIR number, every hospital name, every medical-bill figure, and every authorised-signatory name with structural placeholders before downstream AI processing.
+(f) **Anti-hallucination and structured drafting workflow** — six agents (Reader, Format, Drafter, Verifier, Refiner, Overseer) that operate on a case folder supplied by the user. The plugin itself contains no case folder. The Reader uses structural `[Placeholder]` labels in `case-facts.md` (with the mapping in the file header) as a drafting aid — NOT a privacy control. Case documents you load are sent to the AI model you use (Claude or Gemini), which sees real names, numbers, and figures; if confidentiality requires it, remove or mask client identifiers before loading documents (optionally using the separate `pseudonymisation-gateway` repository by hand).
 
 ---
 
@@ -36,13 +36,13 @@ This plugin does **not** contain any of the following, and has never contained a
 
 (c) **No client documents.** No document or instrument with which the author has become acquainted in the course of professional employment as an advocate appears in the plugin, in original, in redacted, in summary, in extract, or in pattern. This includes — but is not limited to — FIRs, charge-sheets, post-mortem reports, medico-legal certificates, hospital records, discharge summaries, salary certificates, income-tax returns, driving licences, vehicle registration certificates, fitness certificates, permits, insurance policies, cover notes, claim petitions, written statements, depositions, awards, or appeal memoranda of any specific accident.
 
-(d) **No personal data of any data principal.** The plugin processes no personal data, collects no personal data, stores no personal data. The personal data of accident victims, deceased persons, injured claimants, and bereaved dependants is **acutely sensitive** and the plugin's privacy firewall is calibrated for that sensitivity.
+(d) **No personal data of any data principal.** The plugin repository itself processes no personal data, collects no personal data, and stores no personal data. At runtime, any case documents you load are sent to the AI model you use (Claude or Gemini), so remove or mask sensitive identifiers beforehand if confidentiality requires it.
 
 (e) **No specific medico-legal certificate, no specific post-mortem report, no specific salary certificate, no specific insurance policy** of any specific accident handled by the author or any other advocate.
 
 (f) **No client list, no panel-counsel list of any insurance company, no chamber list, no associate list, no opposing-counsel list, no Member-specific intelligence of any Motor Accident Claims Tribunal.**
 
-(g) **No tracking, no telemetry, no analytics, no opt-in error reporting, no login, no account, no cloud sync.** The plugin runs entirely on the user's machine. The author receives no information about who installs the plugin, who uses it, on what cases, with what consideration, with what outcomes.
+(g) **No tracking, no telemetry, no analytics, no opt-in error reporting, no login, no account, no cloud sync operated by the Publisher.** The plugin files live on the user's machine; at runtime, case documents loaded into the AI client are sent to the AI model you use (Claude or Gemini). The author receives no information about who installs the plugin, who uses it, on what cases, with what consideration, with what outcomes.
 
 ---
 

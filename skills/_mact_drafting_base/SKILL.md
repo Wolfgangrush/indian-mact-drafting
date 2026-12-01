@@ -12,13 +12,12 @@ This base skill defines the **structural shape** of any motor-accident-claim or 
 
 ```
 1. CAUSE TITLE
-   {{forum.name}} {{forum.bench}}
-   {{case_type.case_number_prefix}} No. ____ of {{year}}
+   {{case_config.forum}}
+   {{state_config.mact_case_number_prefix}} No. ____ of {{case_config.case_number_year}}
 
-   {{party_block_template}}
-   {{claimant_block}} ... {{claimant_role}}
+   {{case_config.claimants}}
                                   Versus
-   {{respondent_block}} ... {{respondent_role}}
+   {{case_config.respondents}}
 
 2. STATUTORY OPENING
    {{case_type.statutory_opening}}
@@ -53,7 +52,7 @@ This base skill defines the **structural shape** of any motor-accident-claim or 
    20.  Total compensation claimed
    21.  Interest claimed (% per annum from date of)
    22.  Court fee paid
-   23.  Application for condonation of delay (legacy item — Section 166(3) repealed 1994)
+   23.  Application for condonation of delay (where required under Section 166(3) for accidents on/after 1 April 2022 or pre-1994 matters)
    24.  Any other particular required by the State MV Rules)
 
 5. DESCRIPTION OF THE ACCIDENT (numbered narrative paragraphs)
@@ -82,9 +81,10 @@ This base skill defines the **structural shape** of any motor-accident-claim or 
    5.9 Family composition and dependency (refer Exhibit / Annexure M
        — relationship certificate; legal-heir certificate).
    5.10 Cause of action for the present pleading.
-   5.11 Limitation note — for post-1994 accidents, no limitation bar
-        under Section 166(3) (repealed by the Motor Vehicles
-        (Amendment) Act 1994 with effect from 14 November 1994).
+   5.11 Limitation note — distinguish accident dates:
+        - pre-14 November 1994: pre-1994 Section 166(3) regime;
+        - 14 November 1994 to 31 March 2022: no limitation bar (Section 166(3) repealed by the Motor Vehicles (Amendment) Act 1994 w.e.f. 14 November 1994);
+        - on or after 1 April 2022: 6-month limitation under re-inserted Section 166(3) (Section 53, Motor Vehicles (Amendment) Act, 2019 — verify condonation / Supreme Court interim orders).
    5.12 Territorial jurisdiction under Section 166(2) MV Act — the
         Tribunal has jurisdiction as (a) the accident occurred within
         the local limits / (b) the Claimants reside within the local
@@ -118,8 +118,9 @@ This base skill defines the **structural shape** of any motor-accident-claim or 
         - Loss of estate: ₹___
         - Loss of consortium (spousal + filial + parental per Magma
           General v. Nanu Ram): ₹___
-   7.10 Loss of love and affection (where the bench recognises as
-        separate head): ₹___
+   7.10 Loss of love and affection — do NOT claim as a separate head
+        (subsumed under loss of consortium per Satinder Kaur (2021)
+        11 SCC 780).
    7.11 Special damages — medical expenses, transportation, attendant
         charges: ₹___ (with exhibit anchors)
    7.12 Total compensation claimed: ₹___
@@ -166,7 +167,8 @@ This base skill defines the **structural shape** of any motor-accident-claim or 
                                        [Lead Claimant]
 
     Solemnly affirmed before me on solemn affirmation under the
-    Bharatiya Sakshya Adhiniyam 2023.
+    Oaths Act, 1969 (false evidence punishable under Sections 227 / 229
+    of the Bharatiya Nyaya Sanhita, 2023).
 
                                        [Notary Public / Oath
                                         Commissioner / Tribunal
@@ -206,8 +208,9 @@ This base skill defines the **structural shape** of any motor-accident-claim or 
     attachment of the offending vehicle pending insurer's admission of
     liability / urgent listing / substituted service on the absconding
     driver / appointment of natural guardian of minor claimants /
-    condonation of delay (only where a pre-1994 accident engages the
-    repealed Section 166(3) bar).)
+    condonation of delay (where an accident on/after 1 April 2022
+    exceeds the 6-month limit under re-inserted Section 166(3), or for
+    pre-1994 matters).)
 ```
 
 ## Statute references the plugin handles
@@ -256,7 +259,7 @@ The Format agent pulls the State-specific schedule into `format-shell.md` so the
 - **Body (Normal)** — TNR 14pt, 1.5 line spacing, justified, 0.5cm first-line indent
 - **Heading 1** — TNR 14pt **bold + centered** (NOT underlined) — for the Court / Forum / Tribunal header line and the case-number line
 - **Heading 2** — TNR 14pt **bold + UNDERLINED + centered + letter-spacing** — for spaced section headers (`F A C T S`, `G R O U N D S`, `P R A Y E R`, `I N D E X`, `S Y N O P S I S`, `L I S T   O F   A N N E X U R E S`, `V E R I F I C A T I O N`)
-- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`SUBSTANTIAL QUESTIONS OF LAW`, `ACTS & RULES`, `CITATIONS`) and statutory opening (`WRIT PETITION UNDER ARTICLE 226 …`)
+- **Heading 3** — TNR 14pt **bold + UNDERLINED + centered** — for unspaced section headers (`TABULAR PARTICULARS`, `NEGLIGENCE GROUNDS`, `QUANTUM COMPUTATION`) and statutory opening (`CLAIM PETITION UNDER SECTION 166 OF THE MOTOR VEHICLES ACT 1988 …`)
 - **Heading 4** — TNR 14pt **bold + UNDERLINED + left-aligned** — for left-anchored bold-underlined headings (`MOST RESPECTFULLY SHEWETH:`)
 - **Tables** — `tblLayout = fixed`; first row bold centered; cell margins locked
 

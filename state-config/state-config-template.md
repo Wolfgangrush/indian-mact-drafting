@@ -7,7 +7,7 @@ This is a **template**. Copy this file into your case folder, rename to `state-c
 The State configuration matters acutely for MACT pleadings because:
 
 - The Tabular Particulars block in a Section 166 / 164 / 161 petition varies significantly by State — each State's Motor Vehicles Rules carry their own schedule (the Form 54 Central MV Rules 1989 is the common base, with State extensions adding 4 — 6 items)
-- The case-number prefix varies (M.A.C.P. in Maharashtra; M.V.C. in Karnataka; M.C.O.P. / O.P. (M.V.) in Tamil Nadu; M.A.C. in Kerala; MAC App. in Delhi; etc.)
+- The case-number prefix varies (M.A.C.P. in Maharashtra; M.V.C. in Karnataka; M.C.O.P. / O.P. (M.V.) in Tamil Nadu; M.A.C. in Kerala; MACT / MACP in Delhi; etc.)
 - The Court-Fees Act varies (Bombay 1959; Karnataka 1958; Tamil Nadu 1955; Kerala 1959; AP 1956; Punjab 1932; Court-Fees Act 1870 with State amendments; etc.)
 - The State MV Rules carry State-specific procedural variations (filing-counter conventions; annexure prefixes; index format; verification format)
 
@@ -30,7 +30,7 @@ mact_case_number_prefix_alternatives:
   - "M.C.O.P."                                 # Tamil Nadu
   - "O.P. (M.V.)"                              # Tamil Nadu alternative
   - "M.A.C."                                   # Kerala
-  - "MAC App."                                 # Delhi
+  - "MACT / MACP"                              # Delhi (distinct from MAC.APP. HC appeals)
   - "M.A.C.T. No."                             # Pan-India generic
 ```
 
@@ -43,7 +43,7 @@ state_court_fees_act: |
                                                # Tamil Nadu Court-Fees and Suits Valuation Act 1955
                                                # Kerala Court-Fees and Suits Valuation Act 1959
                                                # AP Court-Fees and Suits Valuation Act 1956 (AP/TG)
-                                               # West Bengal Court-Fees Act 1971
+                                               # West Bengal Court-Fees Act, 1970
                                                # Court-Fees Act 1870 (Central — Delhi/UP/MP/Bihar/some others with State amendments)
                                                # Rajasthan Court-Fees and Suits Valuation Act 1961
 mact_court_fee_special_provision: |
@@ -72,7 +72,7 @@ state_revenue_recovery_act: "Maharashtra Land Revenue Code 1966"
                                                # AP Revenue Recovery Act 1864 (AP/TG)
                                                # Kerala Revenue Recovery Act 1968
                                                # West Bengal Revenue Recovery Act per State practice
-                                               # UP Zamindari Abolition + Revenue Recovery framework
+                                               # UP Revenue Code 2006 + Revenue Recovery framework
                                                # Each State has its own framework
 ```
 
@@ -126,7 +126,7 @@ notes: |
 
 ## How to use this file
 
-1. Pick the right State exemplar from `state-config/exemplars/` (8 major State exemplars provided; 20 stubs await community contribution).
+1. Pick the right State exemplar from `state-config/exemplars/` (8 major State exemplars provided; 28 stubs await community contribution).
 2. Copy to your case folder: `cp state-config/exemplars/<your-state>.md <case-folder>/state-config.md`
 3. Customise the values per your specific MACT ([bench city] vs Mumbai vs Pune vs other district MACTs).
 4. The plugin's Format and Drafter agents read this file alongside the case-type SKILL to render in your State's idiom.

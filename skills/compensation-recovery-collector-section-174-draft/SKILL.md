@@ -51,4 +51,4 @@ The election under Section 174 is NOT irrevocable in the same sense as Section 1
 
 ## State Revenue Recovery integration
 
-Each State has its own Revenue Recovery Act / Land Revenue Code that operationalises the Collector's recovery machinery (e.g. Maharashtra Land Revenue Code 1966; Karnataka Land Revenue Act 1964; Tamil Nadu Revenue Recovery Act 1864; Uttar Pradesh Zamindari Abolition and Land Reforms Act 1950 + State Revenue Recovery framework). The Drafter pulls the applicable State Revenue Recovery reference from `state-config.md` and cites it in the application's procedural anchor.
+Each State has its own Revenue Recovery Act / Land Revenue Code that operationalises the Collector's recovery machinery (e.g. Maharashtra Land Revenue Code 1966; Karnataka Land Revenue Act 1964; Tamil Nadu Revenue Recovery Act 1864; Uttar Pradesh Revenue Code, 2006 + State Revenue Recovery framework). The Drafter pulls the applicable State Revenue Recovery reference from `state-config.md` and cites it in the application's procedural anchor.
